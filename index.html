@@ -33,6 +33,7 @@
         }
         nav a:hover { color: #000; }
         body.wide { max-width: 1280px; }
+        body.reading { max-width: 860px; }
         #shapes-frame { width: 100%; height: 80vh; min-height: 560px; border: 1px solid #ccc; border-radius: 4px; }
         .section { display: none; }
         .section.active { display: block; }
@@ -298,6 +299,7 @@
             }
 
             const hasSubpage = (section === "blog" || section === "projects") && parts[1];
+            document.body.classList.toggle("reading", !!hasSubpage);   // posts get a wider column than the rest of the site
 
             if (section === "store") {
                 document.getElementById("section-store").classList.add("active");
