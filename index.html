@@ -20,6 +20,7 @@
             line-height: 1.6;
         }
         header { margin-bottom: 2rem; }
+        header h1 { font-size: 2.25rem; line-height: 1.2; }   /* site name: the largest text on the page */
         h1 {
             font-weight: 400;
             font-size: 1.5rem;
@@ -68,7 +69,11 @@
 
         /* Markdown content */
         .md-content { line-height: 1.7; }
-        .md-content h1 { font-size: 1.3rem; margin-top: 0; }
+        /* Post heading scale: clearly above 1rem body text, below the 2.25rem site name */
+        .md-content h1, .md-content h2, .md-content h3 { font-weight: 700; line-height: 1.25; }
+        .md-content h1 { font-size: 1.75rem; margin: 0 0 0.75rem; }
+        .md-content h2 { font-size: 1.35rem; margin: 2.25rem 0 0.75rem; }
+        .md-content h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
         .back { font-size: 0.85rem; margin-bottom: 1rem; display: inline-block; color: #555; text-decoration: none; }
         .back:hover { color: #000; }
         .post-nav { display: flex; justify-content: space-between; font-size: 0.85rem; margin: 1rem 0; min-height: 1.2em; }
