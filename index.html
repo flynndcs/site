@@ -258,10 +258,12 @@
 
         function buildNav() {
             const nav = document.getElementById("nav");
-            nav.innerHTML = NAV_ITEMS
-                .filter(item => flags[item.key])
+            const items = NAV_ITEMS.filter(item => flags[item.key]);
+            nav.innerHTML = items
                 .map(item => `<a href="${item.path}">${item.label}</a>`)
                 .join("");
+            // A single tab is redundant: hide the bar (style, since the nav CSS sets display: flex over [hidden])
+            nav.style.display = items.length < 2 ? "none" : "";
         }
 
         function firstEnabledSection() {
