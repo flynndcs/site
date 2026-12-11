@@ -4,7 +4,7 @@
 
 Hi everyone - thanks for visiting my blog. Among other things, I'm a software engineer who's interested in lifelong learning and what that means as the world changes rapidly - particularly in regard to machine intelligence.
 
-## What's this blog (maybe) going to be about
+## What this blog is (maybe) going to be about
 
 Lately I've been interested in following the progress of AI capabilities more closely than before. This intersects with personal and public concerns like AI governance, geopolitical competition, domestic economic impacts, and more - but the core issue and challenge of understanding the trajectory of progress as it occurs seems under-defined to me. My impression is that our current reported measures around models and their effects are inadequate. Benchmarks on narrow tasks/domains give insight into how AI will perform on defined tasks, and public reveals of AI milestones mark AI on a measuring stick next to humans, but don't tell the whole story.
 
