@@ -1,13 +1,13 @@
 # Micrograd
 
-12 Dec
+12 December 2026
 
 I decided to brush up on core ML concepts with Andrej Karpathy's [micrograd](https://github.com/karpathy/micrograd) (and the accompanying [video lecture](https://www.youtube.com/watch?v=VMj-3S1tku0)) before going too much further with compute verification topics; I'd like to be able to understand a finer grain of detail than just "capabilities" where useful. It's clear to me that the scope of frontier models' architecture and implementation greatly exceeds what's shown here but if Karpathy is to be believed, it's "just efficiency" that comprises the difference and autograd/backprop still hold.
 
 ## What's involved
 
 - **Value**: a wrapper around a numeric value, math operations (arithmetic and corresponding chain rule operations), pointers to input values, and partial derivative value (gradient)
-- **Neuron**: a list of values/weights with a bias anc computes `activation(w*x + b)` on its inputs
+- **Neuron**: a list of values/weights with a bias and computes `activation(w*x + b)` on its inputs
 - **Layer**: an ordered collection of neurons
 - **Model**: a callable and ordered collection of layers
 - **Loss**: a function that computes the error between outputs of a model (forward pass) against expected outputs
