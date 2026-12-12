@@ -212,6 +212,8 @@
     </div>
 
     <script>
+        // GitHub Pages serves everything with max-age=600; make content fetches revalidate (cheap 304 if unchanged).
+        const NO_CACHE = { cache: "no-cache" };
         const API = location.hostname === "localhost" ? "http://localhost:8787" : "https://api.danielflynn.site";
         let flags = {};
 
@@ -338,7 +340,7 @@
             const jsonPath = section === "blog" ? "/blog/posts.json" : "/projects/projects.json";
 
             try {
-                const res = await fetch(jsonPath);
+                const res = await fetch(jsonPath, NO_CACHE);
                 const items = await res.json();
                 listCache[section] = items;
                 ul.innerHTML = items.map(item => {
@@ -359,7 +361,7 @@
             const basePath = section === "blog" ? "/blog" : "/projects";
 
             try {
-                const res = await fetch(`${basePath}/${slug}.md`);
+                const res = await fetch(`${basePath}/${slug}.md`, NO_CACHE);
                 if (!res.ok) throw new Error();
                 const md = await res.text();
                 content.innerHTML = marked.parse(md);
@@ -374,7 +376,7 @@
         let blogSeq = 0;   // only the latest navigation may draw, so a slow earlier fetch can't overwrite it
         function loadBlogPosts() {
             // Newest first; Array.sort is stable, so same-date posts keep their posts.json order.
-            blogPostsPromise ??= fetch("/blog/posts.json")
+            blogPostsPromise ??= fetch("/blog/posts.json", NO_CACHE)
                 .then(r => r.json())
                 .then(items => items.slice().sort((a, b) => b.date.localeCompare(a.date)))
                 .catch(() => { blogPostsPromise = null; throw new Error("posts"); });
@@ -402,7 +404,7 @@
             const navHtml = link(older, "&larr; Previous") + link(newer, "Next &rarr;");
 
             try {
-                const res = await fetch(`/blog/${encodeURIComponent(posts[i].slug)}.md`);
+                const res = await fetch(`/blog/${encodeURIComponent(posts[i].slug)}.md`, NO_CACHE);
                 if (!res.ok) throw new Error();
                 const md = await res.text();
                 if (seq !== blogSeq) return;
