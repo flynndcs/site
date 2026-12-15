@@ -13,5 +13,10 @@
     "slug": "gpt_1",
     "title": "GPT Part 1",
     "date": "2026-12-13"
+  },
+  {
+    "slug": "self_attention",
+    "title": "GPT Part 2 - Self-Attention",
+    "date": "2026-12-14"
   }
 ]
