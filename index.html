@@ -79,6 +79,21 @@
         .post-nav { display: flex; justify-content: space-between; font-size: 0.85rem; margin: 1rem 0; min-height: 1.2em; }
         .post-nav a { color: #555; text-decoration: none; }
         .post-nav a:hover { color: #000; }
+        /* Blog sidebar: all posts, newest first. Small and muted so it stays out of the way of the post. */
+        body.blog-toc-on { max-width: 1100px; }
+        .blog-layout { display: grid; grid-template-columns: minmax(0, 1fr) 11rem; gap: 3rem; align-items: start; }
+        .blog-toc { position: sticky; top: 2rem; font-size: 0.78rem; line-height: 1.4; color: #888; border-left: 1px solid #e5e5e5; padding-left: 1rem; }
+        .blog-toc h2 { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #999; margin: 0.25rem 0 0.75rem; }
+        .blog-toc ul { list-style: none; padding: 0; margin: 0; }
+        .blog-toc li { margin-bottom: 0.6rem; }
+        .blog-toc a { color: #777; text-decoration: none; display: block; }
+        .blog-toc a:hover { color: #000; }
+        .blog-toc a[aria-current="page"] { color: #333; font-weight: 700; }
+        .blog-toc .toc-date { display: block; color: #aaa; font-size: 0.7rem; }
+        @media (max-width: 900px) {
+            .blog-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+            .blog-toc { position: static; border-left: 0; border-top: 1px solid #e5e5e5; padding: 1rem 0 0; }
+        }
         .disclaimer { font-style: italic; color: #777; font-size: 0.85rem; border-top: 1px solid #e5e5e5; margin-top: 2rem; padding-top: 1rem; }
 
         /* Links */
@@ -144,10 +159,18 @@
 
     <!-- Blog -->
     <div id="section-blog" class="section">
-        <nav class="post-nav" id="blog-nav-top"></nav>
-        <div class="md-content" id="blog-content"></div>
-        <nav class="post-nav" id="blog-nav-bottom"></nav>
-        <p class="disclaimer">Content of posts are typed and approved by me - AI is only used to verify formatting, references, and to propose options to improve clarity for my review.</p>
+        <div class="blog-layout">
+            <div class="blog-main">
+                <nav class="post-nav" id="blog-nav-top"></nav>
+                <div class="md-content" id="blog-content"></div>
+                <nav class="post-nav" id="blog-nav-bottom"></nav>
+                <p class="disclaimer">Content of posts are typed and approved by me - AI is only used to verify formatting, references, and to propose options to improve clarity for my review.</p>
+            </div>
+            <aside class="blog-toc" aria-label="All posts">
+                <h2>Posts</h2>
+                <ul id="blog-toc-list"></ul>
+            </aside>
+        </div>
     </div>
 
     <!-- Projects -->
@@ -309,6 +332,7 @@
 
             const hasSubpage = (section === "blog" || section === "projects") && parts[1];
             document.body.classList.toggle("reading", !!hasSubpage || section === "blog");   // posts get a wider column than the rest of the site
+            document.body.classList.toggle("blog-toc-on", section === "blog");   // room for the posts sidebar beside the post column
 
             if (section === "store") {
                 document.getElementById("section-store").classList.add("active");
@@ -383,6 +407,13 @@
             return blogPostsPromise;
         }
 
+        function renderBlogToc(posts, currentSlug) {
+            document.getElementById("blog-toc-list").innerHTML = posts.map(p => {
+                const cur = p.slug === currentSlug ? ' aria-current="page"' : "";
+                return `<li><a href="/blog/${encodeURIComponent(p.slug)}"${cur}>${esc(p.title)}<span class="toc-date">${esc(p.date)}</span></a></li>`;
+            }).join("");
+        }
+
         async function showBlogPost(slug) {
             const content = document.getElementById("blog-content");
             const navs = [document.getElementById("blog-nav-top"), document.getElementById("blog-nav-bottom")];
@@ -397,6 +428,7 @@
             if (!posts.length) { content.innerHTML = "No posts yet."; return; }
 
             const i = slug ? posts.findIndex(p => p.slug === slug) : 0;
+            renderBlogToc(posts, posts[i]?.slug);
             if (i < 0) { content.innerHTML = "Not found."; return; }
 
             const older = posts[i + 1], newer = posts[i - 1];
