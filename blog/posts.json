@@ -2,21 +2,33 @@
   {
     "slug": "prologue",
     "title": "Prologue",
-    "date": "2026-12-11"
+    "date": "2026-12-11",
+    "tags": [
+      "meta"
+    ]
   },
   {
     "slug": "micrograd",
     "title": "Micrograd",
-    "date": "2026-12-12"
+    "date": "2026-12-12",
+    "tags": [
+      "ml basics"
+    ]
   },
   {
     "slug": "gpt_1",
     "title": "GPT Part 1",
-    "date": "2026-12-13"
+    "date": "2026-12-13",
+    "tags": [
+      "ml basics"
+    ]
   },
   {
     "slug": "self_attention",
     "title": "GPT Part 2 - Self-Attention",
-    "date": "2026-12-14"
+    "date": "2026-12-14",
+    "tags": [
+      "ml basics"
+    ]
   }
 ]
