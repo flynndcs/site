@@ -90,6 +90,13 @@
         .blog-toc a:hover { color: #000; }
         .blog-toc a[aria-current="page"] { color: #333; font-weight: 700; }
         .blog-toc .toc-date { display: block; color: #aaa; font-size: 0.7rem; }
+        /* Tags: plain text buttons so they read as quiet labels, not controls */
+        .tag-btn { font: inherit; background: none; border: 0; border-radius: 0; padding: 0; margin: 0; color: #888; cursor: pointer; }
+        .tag-btn:hover { color: #000; border: 0; }
+        .tag-btn[aria-pressed="true"] { color: #333; font-weight: 700; }
+        .toc-tags { display: flex; flex-wrap: wrap; gap: 0.2rem 0.75rem; margin: 0 0 0.9rem; font-size: 0.72rem; }
+        .post-tags { font-size: 0.78rem; color: #999; margin: 0 0 0.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; min-height: 1.1em; }
+        .post-tags .tag-btn::before { content: "#"; color: #bbb; }
         @media (max-width: 900px) {
             .blog-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
             .blog-toc { position: static; border-left: 0; border-top: 1px solid #e5e5e5; padding: 1rem 0 0; }
@@ -162,12 +169,14 @@
         <div class="blog-layout">
             <div class="blog-main">
                 <nav class="post-nav" id="blog-nav-top"></nav>
+                <div class="post-tags" id="blog-post-tags"></div>
                 <div class="md-content" id="blog-content"></div>
                 <nav class="post-nav" id="blog-nav-bottom"></nav>
                 <p class="disclaimer">Content of posts are typed and approved by me - AI is only used to verify formatting, references, and to propose options to improve clarity for my review.</p>
             </div>
             <aside class="blog-toc" aria-label="All posts">
                 <h2>Posts</h2>
+                <div class="toc-tags" id="blog-toc-tags"></div>
                 <ul id="blog-toc-list"></ul>
             </aside>
         </div>
@@ -277,6 +286,14 @@
             buildNav();
             route();
             window.addEventListener("popstate", route);
+
+            // Blog tag buttons (sidebar filter row and the tags above a post) filter the sidebar list
+            document.getElementById("section-blog").addEventListener("click", (e) => {
+                const b = e.target.closest(".tag-btn");
+                if (!b) return;
+                const t = b.dataset.tag || null;
+                setBlogTag(b.closest(".toc-tags") || blogTag !== t ? t : null);   // clicking a post's active tag again clears the filter
+            });
 
             document.addEventListener("click", (e) => {
                 const a = e.target.closest("a");
@@ -407,8 +424,20 @@
             return blogPostsPromise;
         }
 
+        let blogTag = null;   // sidebar tag filter; null shows every post
+        let blogTocState = null;
+        function setBlogTag(tag) {
+            blogTag = tag;
+            if (blogTocState) renderBlogToc(...blogTocState);
+        }
+
         function renderBlogToc(posts, currentSlug) {
-            document.getElementById("blog-toc-list").innerHTML = posts.map(p => {
+            blogTocState = [posts, currentSlug];
+            const allTags = [...new Set(posts.flatMap(p => p.tags || []))].sort();
+            const tagBtn = (t, label) => `<button type="button" class="tag-btn" data-tag="${t === null ? "" : esc(t)}" aria-pressed="${blogTag === t}">${esc(label)}</button>`;
+            document.getElementById("blog-toc-tags").innerHTML = allTags.length ? tagBtn(null, "all") + allTags.map(t => tagBtn(t, t)).join("") : "";
+            const shown = blogTag ? posts.filter(p => (p.tags || []).includes(blogTag)) : posts;
+            document.getElementById("blog-toc-list").innerHTML = shown.map(p => {
                 const cur = p.slug === currentSlug ? ' aria-current="page"' : "";
                 return `<li><a href="/blog/${encodeURIComponent(p.slug)}"${cur}>${esc(p.title)}<span class="toc-date">${esc(p.date)}</span></a></li>`;
             }).join("");
@@ -429,7 +458,10 @@
 
             const i = slug ? posts.findIndex(p => p.slug === slug) : 0;
             renderBlogToc(posts, posts[i]?.slug);
+            const tagsEl = document.getElementById("blog-post-tags");
+            tagsEl.innerHTML = "";
             if (i < 0) { content.innerHTML = "Not found."; return; }
+            tagsEl.innerHTML = (posts[i].tags || []).map(t => `<button type="button" class="tag-btn" data-tag="${esc(t)}" title="Show ${esc(t)} posts in the sidebar">${esc(t)}</button>`).join("");
 
             const older = posts[i + 1], newer = posts[i - 1];
             const link = (p, label) => p ? `<a href="/blog/${encodeURIComponent(p.slug)}" title="${esc(p.title)}">${label}</a>` : "<span></span>";
