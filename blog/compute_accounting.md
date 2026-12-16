@@ -37,7 +37,7 @@ The Epoch AI formula/heuristic is
 training_compute = (ops_per_forward_pass + ops_per_backward_pass) * n_passes
 ```
 
-Simple enough - and given that forward passes roughly map 2:1 to backward passes and n_passes can be defined as n_epochs * n_examples, we can define more in terms of common hyperparameters:
+Simple enough - and given that backward passes roughly map 2:1 to forward passes and n_passes can be defined as n_epochs * n_examples, we can define more in terms of common hyperparameters:
 ```
 training_compute = ops_per_forward_pass * 3 * n_epochs * n_examples
 ```
@@ -46,7 +46,7 @@ Epoch AI's post also provides a table with a more detailed breakdown for certain
 
 ## FLOPs as a (rough) measure
 
-Are all FLOPs created equal? From my quick refresher on micrograd and GPT it seems clear that improved model architectures and improved algorithms make a marginal FLOP more valuable. At extreme scales (the [EU AI Act](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-51) classifies a model with 10^23 FLOPs as a candidate for "systemic risk") this may not matter, but I do wonder in the future if optimizations with number representations (FP8 or fewer), attention mechanisms, and inference-time compute makes training FLOPs less indicative of model capabilities. The exponential scaling that OpenAI described in 2018's ["AI and Compute"](https://openai.com/index/ai-and-compute/) still continues, with RL and inference also scaling for frontier models. There are other resources I'll be looking into that go into more detail about including wider measures of both training and inference compute, but for now measuring FLOPs is a useful enough blunt object.
+Are all FLOPs created equal? From my quick refresher on micrograd and GPT it seems clear that improved model architectures and improved algorithms make a marginal FLOP more valuable. At extreme scales (the [EU AI Act](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-51) classifies a model with 10^25 FLOPs as a candidate for "systemic risk") this may not matter, but I do wonder in the future if optimizations with number representations (FP8 or fewer), attention mechanisms, and inference-time compute makes training FLOPs less indicative of model capabilities. The exponential scaling that OpenAI described in 2018's ["AI and Compute"](https://openai.com/index/ai-and-compute/) still continues, with RL and inference also scaling for frontier models. There are other resources I'll be looking into that go into more detail about including wider measures of both training and inference compute, but for now measuring FLOPs is a useful enough blunt object.
 
 The EU AI Act also specifies the use of FLOPs, both in its threshold and recommendations for what to use in estimation - specifically "parameter updates" and "cumulative compute". This regulation is trying to account for all operations unless specifically not part of a normal training run (diagnostics, auxiliary activities, etc.). Ultimately the model providers are the ones reporting these values and the rationale behind them, so there is interpretation built into the regulatory process here.
 
