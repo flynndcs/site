@@ -4,7 +4,8 @@
     "title": "Prologue",
     "date": "2026-12-11",
     "tags": [
-      "meta"
+      "meta",
+      "compute verification"
     ]
   },
   {
@@ -29,6 +30,14 @@
     "date": "2026-12-14",
     "tags": [
       "ml basics"
+    ]
+  },
+  {
+    "slug": "compute_accounting",
+    "title": "Compute Accounting",
+    "date": "2026-12-15",
+    "tags": [
+      "compute verification"
     ]
   }
 ]
