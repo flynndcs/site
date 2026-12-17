@@ -5,7 +5,8 @@
     "date": "2026-12-11",
     "tags": [
       "meta",
-      "compute verification"
+      "compute verification",
+      "compute accounting"
     ]
   },
   {
@@ -37,7 +38,15 @@
     "title": "Compute Accounting",
     "date": "2026-12-15",
     "tags": [
-      "compute verification"
+      "compute accounting"
+    ]
+  },
+  {
+    "slug": "compute_accounting_methods",
+    "title": "Compute Accounting Methods",
+    "date": "2026-12-16",
+    "tags": [
+      "compute accounting"
     ]
   }
 ]
