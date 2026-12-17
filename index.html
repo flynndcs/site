@@ -74,6 +74,11 @@
         .md-content h1 { font-size: 1.75rem; margin: 0 0 0.75rem; }
         .md-content h2 { font-size: 1.35rem; margin: 2.25rem 0 0.75rem; }
         .md-content h3 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
+        /* Code blocks stay inside the column and scroll sideways, so wide terminal output never runs under the sidebar */
+        .md-content pre { max-width: 100%; overflow-x: auto; background: #f6f6f6; border: 1px solid #e5e5e5; border-radius: 4px; padding: 0.75rem 1rem; font-size: 0.78rem; line-height: 1.45; }
+        .md-content pre code { white-space: pre; }
+        .md-content :not(pre) > code { overflow-wrap: anywhere; }
+        .blog-main { min-width: 0; }
         .back { font-size: 0.85rem; margin-bottom: 1rem; display: inline-block; color: #555; text-decoration: none; }
         .back:hover { color: #000; }
         .post-nav { display: flex; justify-content: space-between; font-size: 0.85rem; margin: 1rem 0; min-height: 1.2em; }
