@@ -48,5 +48,13 @@
     "tags": [
       "compute accounting"
     ]
+  },
+  {
+    "slug": "provenance",
+    "title": "Provenance",
+    "date": "2026-12-17",
+    "tags": [
+      "compute verification"
+    ]
   }
 ]
