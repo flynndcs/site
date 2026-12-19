@@ -80,11 +80,11 @@
         .md-content pre code { white-space: pre; }
         .md-content :not(pre) > code { overflow-wrap: anywhere; }
         .blog-main { min-width: 0; }
-        /* Collapsed prologue above the post, for first-time visitors */
-        .blog-intro { margin: 0 0 1.5rem; padding: 0.6rem 1rem; border: 1px solid #e5e5e5; border-radius: 4px; background: #fff; }
-        .blog-intro summary { cursor: pointer; font-size: 0.9rem; color: #555; }
-        .blog-intro summary:hover { color: #000; }
-        .blog-intro[open] summary { margin-bottom: 1rem; }
+        /* Pinned posts: one quiet line above the post */
+        .blog-pinned { font-size: 0.85rem; color: #888; margin: 0 0 1rem; }
+        .blog-pinned a { color: #555; text-decoration: none; }
+        .blog-pinned a:hover { color: #000; }
+        .blog-pinned a[aria-current="page"] { color: #333; font-weight: 700; }
         .back { font-size: 0.85rem; margin-bottom: 1rem; display: inline-block; color: #555; text-decoration: none; }
         .back:hover { color: #000; }
         .post-nav { display: flex; justify-content: space-between; font-size: 0.85rem; margin: 1rem 0; min-height: 1.2em; }
@@ -179,10 +179,7 @@
     <div id="section-blog" class="section">
         <div class="blog-layout">
             <div class="blog-main">
-                <details class="blog-intro" id="blog-intro" hidden>
-                    <summary>New here? Read the prologue</summary>
-                    <div class="md-content" id="blog-intro-content"></div>
-                </details>
+                <p class="blog-pinned" id="blog-pinned" hidden></p>
                 <nav class="post-nav" id="blog-nav-top"></nav>
                 <div class="post-tags" id="blog-post-tags"></div>
                 <div class="md-content" id="blog-content"></div>
@@ -301,8 +298,6 @@
             buildNav();
             route();
             window.addEventListener("popstate", route);
-
-            document.getElementById("blog-intro").addEventListener("toggle", loadBlogIntro);
 
             // Blog tag buttons (sidebar filter row and the tags above a post) filter the sidebar list
             document.getElementById("section-blog").addEventListener("click", (e) => {
@@ -430,7 +425,6 @@
 
         // --- Blog: newest post at /blog, prev (older) / next (newer) links between posts ---
 
-        const INTRO_SLUG = "prologue";
         let blogPostsPromise = null;
         let blogSeq = 0;   // only the latest navigation may draw, so a slow earlier fetch can't overwrite it
         function loadBlogPosts() {
@@ -461,27 +455,16 @@
             }).join("");
         }
 
-        // Prologue text is fetched from its own post the first time the intro is opened
-        let blogIntroLoaded = false;
-        async function loadBlogIntro() {
-            if (blogIntroLoaded || !document.getElementById("blog-intro").open) return;
-            blogIntroLoaded = true;
-            const el = document.getElementById("blog-intro-content");
-            el.innerHTML = "Loading...";
-            try {
-                const res = await fetch(`/blog/${INTRO_SLUG}.md`, NO_CACHE);
-                if (!res.ok) throw new Error();
-                el.innerHTML = marked.parse((await res.text()).replace(/^# .*\n/, ""));   // the summary line already names it
-            } catch {
-                blogIntroLoaded = false;   // reopening tries again
-                el.innerHTML = "Could not load the prologue.";
-            }
+        // Posts with "pinned": true in posts.json
+        function renderBlogPinned(posts, currentSlug) {
+            const pinned = posts.filter(p => p.pinned);
+            const el = document.getElementById("blog-pinned");
+            el.hidden = !pinned.length;
+            el.innerHTML = "Pinned posts: " + pinned.map(p =>
+                `<a href="/blog/${encodeURIComponent(p.slug)}"${p.slug === currentSlug ? ' aria-current="page"' : ""}>${esc(p.title)}</a>`).join(", ");
         }
 
         async function showBlogPost(slug) {
-            const intro = document.getElementById("blog-intro");
-            intro.open = false;
-            intro.hidden = true;
             const content = document.getElementById("blog-content");
             const navs = [document.getElementById("blog-nav-top"), document.getElementById("blog-nav-bottom")];
             navs.forEach(n => n.innerHTML = "");
@@ -496,7 +479,7 @@
 
             const i = slug ? posts.findIndex(p => p.slug === slug) : 0;
             renderBlogToc(posts, posts[i]?.slug);
-            intro.hidden = posts[i]?.slug === INTRO_SLUG;   // no need for it above the prologue itself
+            renderBlogPinned(posts, posts[i]?.slug);
             const tagsEl = document.getElementById("blog-post-tags");
             tagsEl.innerHTML = "";
             if (i < 0) { content.innerHTML = "Not found."; return; }
