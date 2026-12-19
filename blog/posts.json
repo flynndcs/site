@@ -56,5 +56,13 @@
     "tags": [
       "compute verification"
     ]
+  },
+  {
+    "slug": "tamper_evident_data_structures",
+    "title": "Tamper-Evident Data Structures",
+    "date": "2026-12-19",
+    "tags": [
+      "compute verification"
+    ]
   }
 ]
